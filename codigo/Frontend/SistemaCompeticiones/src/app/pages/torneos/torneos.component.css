@@ -1,0 +1,141 @@
+/* ======== CABECERA TORNEOS ======== */
+.torneos-header {
+    background: url('/torneo.png') no-repeat center center; /* Ruta de la imagen en la carpeta public */
+    background-size: cover; /* Hace que la imagen cubra toda la cabecera */
+    color: white;
+    text-align: center;
+    padding: 100px 20px; /* Aumento el padding para dar espacio adicional */
+    border-radius: 10px;
+    margin-bottom: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra sutil */
+    position: relative; /* Necesario para el fondo oscuro */
+}
+
+/* Capa oscura sobre la imagen para mejorar la legibilidad del texto */
+.torneos-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Fondo negro semitransparente */
+    border-radius: 10px; /* Asegura que la capa oscura tenga los bordes redondeados */
+    z-index: 1; /* Asegura que la capa oscura esté por debajo del texto */
+}
+
+/* Estilos del título */
+.torneos-header .titulo {
+    font-size: 3rem; /* Titulo grande */
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px; /* Espaciado entre letras */
+    z-index: 2; /* Asegura que el texto esté encima de la capa oscura */
+    position: relative;
+}
+
+/* Estilos del subtítulo */
+.torneos-header .subtitulo {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 40px;
+    line-height: 1.5;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 2; /* Asegura que el texto esté encima de la capa oscura */
+    position: relative;
+}
+
+:host {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 50px 10%;
+    background-color: #f8f9fa;
+}
+
+/* Contenedor con grid para mejor organización */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px; /* Evita que las cards sean demasiado anchas */
+}
+
+/* Diseño mejorado para las tarjetas */
+.card {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px; /* Ajuste para tamaños grandes */
+    margin: auto;
+}
+
+.card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-8px);
+}
+
+/* Imagen de las tarjetas */
+.card-img-top {
+    width: 100px !important;
+    height: 100px !important;
+    object-fit: cover;
+    margin: 15px auto;
+    display: block;
+    border-radius: 50%;
+    border: 3px solid #1e90ff; /* Borde para resaltar la imagen */
+}
+
+/* Cuerpo de la tarjeta */
+.card-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título */
+.card-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* Botón estilizado */
+.card .btn {
+    background: linear-gradient(135deg, #1e90ff, #007bff);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease-in-out;
+}
+
+.card .btn:hover {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+/* Ajuste responsive */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
